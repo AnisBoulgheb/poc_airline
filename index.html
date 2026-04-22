@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Air Food Innovation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Barlow+Condensed:wght@400;600;700;800;900&family=Barlow:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="brand">
+      <span class="brand-icon">✈️</span>
+      <div>
+        <h1>AIR FOOD <span>INNOVATION</span></h1>
+        <p>Smart AI Meal Recommendation System</p>
+      </div>
+    </div>
+    <span class="badge">PoC v1.0</span>
+  </div>
+</header>
+
+<main>
+  <div class="grid">
+
+    <!-- INPUT PANEL -->
+    <div class="panel">
+      <p class="section-title">Flight Details</p>
+      <p class="section-sub">Enter your flight parameters to get an AI-optimized meal recommendation</p>
+
+      <!-- Duration -->
+      <div class="field">
+        <label class="field-label">⏱️ Flight Duration</label>
+        <div class="range-row">
+          <input type="range" id="duration" min="0.5" max="16" step="0.5" value="5" />
+          <span class="range-val" id="duration-val">5h</span>
+        </div>
+        <div class="range-ticks"><span>0.5h</span><span>8h</span><span>16h</span></div>
+      </div>
+
+      <!-- Time of Day -->
+      <div class="field">
+        <label class="field-label">🕐 Departure Time</label>
+        <div class="btn-group" id="time-group">
+          <button class="toggle-btn active-blue" data-val="day">☀️ Day Flight</button>
+          <button class="toggle-btn" data-val="night">🌙 Night Flight</button>
+        </div>
+      </div>
+
+      <!-- Destination -->
+      <div class="field">
+        <label class="field-label">📍 Destination Region</label>
+        <select id="destination">
+          <option value="europe">🇪🇺 Europe</option>
+          <option value="middle_east">🌍 Middle East</option>
+          <option value="tropical">🌴 Tropical (SE Asia / Caribbean)</option>
+          <option value="north_america">🇺🇸 North America</option>
+          <option value="africa">☀️ Africa</option>
+          <option value="east_asia">🏯 East Asia</option>
+        </select>
+      </div>
+
+      <!-- Diet -->
+      <div class="field">
+        <label class="field-label">🥗 Dietary Preference</label>
+        <div class="btn-group" id="diet-group" style="grid-template-columns: repeat(2, 1fr)">
+          <button class="toggle-btn active-gold" data-val="standard">🍽️ Standard</button>
+          <button class="toggle-btn" data-val="vegetarian">🥦 Vegetarian</button>
+          <button class="toggle-btn" data-val="vegan">🌱 Vegan</button>
+          <button class="toggle-btn" data-val="halal">☪️ Halal</button>
+          <button class="toggle-btn" data-val="gluten_free">🌾 Gluten-Free</button>
+        </div>
+      </div>
+
+      <button class="submit-btn" id="submit-btn" onclick="handleSubmit()">
+        🤖 Get AI Meal Recommendation
+      </button>
+    </div>
+
+    <!-- RESULT PANEL -->
+    <div id="result-panel">
+      <div class="empty-state" id="empty-state">
+        <span class="big-icon">🍽️</span>
+        <p>Configure your flight and click the button to get your AI meal recommendation</p>
+      </div>
+
+      <div class="loading-state" id="loading-state">
+        <span class="bounce">🧠</span>
+        <p>AI Engine processing...</p>
+        <small>Analyzing altitude, destination climate &amp; dietary profile</small>
+      </div>
+
+      <div class="result-card" id="result-card">
+        <div class="result-header">
+          <span class="result-emoji" id="res-emoji"></span>
+          <div>
+            <span class="result-tag" id="res-tag"></span>
+            <p class="result-meal" id="res-meal"></p>
+            <p class="result-desc" id="res-desc"></p>
+          </div>
+        </div>
+        <div class="result-body">
+          <div>
+            <p class="items-label">🍽️ Recommended Items</p>
+            <ul class="items-list" id="res-items"></ul>
+          </div>
+          <div class="hydration-box">
+            <span class="icon">💧</span>
+            <div>
+              <p class="lbl">Hydration Plan</p>
+              <p class="val" id="res-hydration"></p>
+            </div>
+          </div>
+          <div class="ai-reason">
+            <p class="lbl">🧠 AI Reasoning</p>
+            <p id="res-reason"></p>
+          </div>
+          <div class="stats-row" id="res-stats"></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Logic section -->
+  <div class="logic-section">
+    <h2>How the AI Logic Works</h2>
+    <div class="logic-grid">
+      <div class="logic-card blue">
+        <p class="cond">IF &lt; 3h flight</p>
+        <p class="arrow">↓</p>
+        <p class="res">Light snack meal</p>
+      </div>
+      <div class="logic-card amber">
+        <p class="cond">IF 3–6h flight</p>
+        <p class="arrow">↓</p>
+        <p class="res">Balanced main meal</p>
+      </div>
+      <div class="logic-card green">
+        <p class="cond">IF &gt; 6h flight</p>
+        <p class="arrow">↓</p>
+        <p class="res">High-protein + hydration</p>
+      </div>
+      <div class="logic-card purple">
+        <p class="cond">IF night flight</p>
+        <p class="arrow">↓</p>
+        <p class="res">Sleep-friendly meal</p>
+      </div>
+    </div>
+  </div>
+</main>
+
+<footer>Air Food Innovation · Smart AI Meal Recommendation System · PoC 2025</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
